@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #gparent{
+        background-color: rgba(240, 248, 255, 0.196);
+        width:100%;
+        height:100%;
+    }
+    #parent{
+        background-color: rgba(194, 157, 43, 0.196);
+        width: 50%;
+        height:50%;
+    }
+    #gparent{
+        background-color: rgba(246, 28, 28, 0.744);
+        width: 25%;
+        height:25%;
+    }
+</style>
+<body>
+    <div id="gparent">
+        <div id="parent">
+            <div id="child">
+
+            </div>
+        </div>
+    </div>
+    <script>
+        var gparent = document.getElementById("gparent")
+        var parent = document.getElementById("parent")
+        var child = document.getElementById("child")
+
+        // Bubbling -> child-paent-gparent
+        gparent.addEventListener("click",()=>{
+            console.log("gparent called")
+        })
+        parent.addEventListener("click",()=>{
+            console.log("parent called")
+        })
+        child.addEventListener("click",()=>{
+            console.log("child called")
+        })
+        
+        // capturing -> gparent-parent-child
+        // gparent.addEventListener("click",()=>{
+        //     console.log("gparent called")
+        // },true)
+        // parent.addEventListener("click",()=>{
+        //     console.log("parent called")
+        // },true)
+        // child.addEventListener("click",()=>{
+        //     console.log("child called")
+        // },true)
+    </script>
+</body>
+</html>

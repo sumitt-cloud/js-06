@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO_DO</title>
+</head>
+<body>
+    <h1>mouse event</h1>
+    <form >
+        <label for="">enter your task</label>
+        <input placeholder="Enter task" type="text" id="input">
+    </form>
+    
+    <button onclick="fun(event)">click onclick</button>
+    <button onmousedown="fun(event)">click onmousedown</button>
+    <button onmouseup="fun(event)">click onmouseup</button>
+    <button onmousemove="fun(event)">click onmousemove</button>
+    <button onmouseleave="fun(event)">click onmouseleave</button>
+    <ul id="list"></ul>
+    <script>
+
+        const list = document.getElementById("list")
+        function fun(event){
+            alert(event.type)
+            event.preventDefault()
+            const value = document.getElementById("input").value
+            const li = document.createElement("li")
+            li.textContent = value
+            list.appendChild(li)
+            console.log(event) // object
+        }
+    </script>
+</body>
+</html>

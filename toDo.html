@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO_DO</title>
+</head>
+<body>
+    <form >
+        <label for="">enter your task</label>
+        <input placeholder="Enter task" type="text" id="input">
+        <button onclick="fun()">Add Task</button>
+    </form>
+    <ul id="list">
+
+    </ul>
+    <script>
+        const list = document.getElementById("list")
+        function fun(){
+            console.log() 
+            const value = document.getElementById("input").value
+            const li = document.createElement("li")
+            li.textContent = value
+            list.appendChild(li)
+        }
+    </script>
+</body>
+</html>

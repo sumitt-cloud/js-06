@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>throttling</title>
+</head>
+<body>
+    <input type="text" id="input" placeholder="Search!">
+    <div id="output">
+
+    </div>
+    <script>
+        let lastececutiontime = 0
+        let throttlingdelay = 2000//ms
+
+        document.getElementById("input").addEventListener("keydown",()=>{
+           let currentNow = Date.now()
+           if((currentNow - lastececutiontime) > throttlingdelay){
+
+               var inputvalue = document.getElementById("input").value;
+               document.getElementById("output").innerText = inputvalue
+               
+               lastececutiontime = currentNow
+           }
+    
+        })
+    </script>
+</body>
+</html>
